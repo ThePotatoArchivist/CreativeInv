@@ -6,10 +6,11 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.player.Player;
 
@@ -19,7 +20,6 @@ import org.slf4j.LoggerFactory;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
-@SuppressWarnings("UnstableApiUsage")
 public class CreativeInv implements ModInitializer {
 	public static final String MOD_ID = "creativeinv";
 
@@ -49,7 +49,7 @@ public class CreativeInv implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(literal("creative_inv")
-                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                    .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                     .then(literal("enable")
                             .executes(command -> {
                                 command.getSource().getPlayerOrException().setAttached(CREATIVE_INVENTORY, Unit.INSTANCE);
